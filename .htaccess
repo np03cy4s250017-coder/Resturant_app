@@ -1,0 +1,13 @@
+# Block direct access to sensitive files/folders (best effort)
+<IfModule mod_authz_core.c>
+  <Files "database.sql">
+    Require all denied
+  </Files>
+</IfModule>
+
+<IfModule mod_authz_host.c>
+  <Files "database.sql">
+    Order allow,deny
+    Deny from all
+  </Files>
+</IfModule>
